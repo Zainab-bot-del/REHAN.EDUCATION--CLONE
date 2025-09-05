@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rehan School - Quality Education for All</title>
+    <title>Rehan.Education - Quality Learning for Future Leaders</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -16,9 +16,10 @@
         :root {
             --primary: #1a4b8c;
             --secondary: #f37f20;
+            --accent: #e91e63;
             --light: #f5f5f5;
             --dark: #333;
-            --accent: #e91e63;
+            --success: #28a745;
         }
 
         body {
@@ -33,6 +34,9 @@
             color: white;
             padding: 1rem 0;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .header-top {
@@ -73,6 +77,7 @@
 
         nav ul li {
             margin-left: 1.5rem;
+            position: relative;
         }
 
         nav ul li a {
@@ -81,6 +86,12 @@
             font-weight: 500;
             padding: 0.5rem;
             transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
         }
 
         nav ul li a:hover {
@@ -114,11 +125,26 @@
             text-decoration: none;
             border-radius: 5px;
             font-weight: 600;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
         }
 
         .btn:hover {
             background: #e2720b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
         }
 
         /* Features Section */
@@ -203,6 +229,71 @@
             margin-bottom: 0.5rem;
         }
 
+        /* Programs Section */
+        .programs {
+            padding: 4rem 5%;
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-img {
+            height: 180px;
+            background-color: #ddd;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .program-content {
+            padding: 1.5rem;
+        }
+
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary), #2a5c9c);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+        }
+
         /* Footer */
         footer {
             background: var(--dark);
@@ -243,6 +334,30 @@
 
         .footer-links a:hover {
             color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
         }
 
         .footer-bottom {
@@ -286,6 +401,16 @@
             .hero p {
                 font-size: 1rem;
             }
+            
+            .btn-container {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
         }
 
         /* Page Content Styles */
@@ -306,10 +431,146 @@
         /* Hidden class for page navigation */
         .page {
             display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .active-page {
             display: block;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        /* Course Catalog */
+        .course-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .course-header {
+            padding: 1.5rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        .course-body {
+            padding: 1.5rem;
+        }
+
+        .course-meta {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            color: #666;
+        }
+
+        .course-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .course-meta i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-align: center;
         }
     </style>
 </head>
@@ -319,19 +580,20 @@
         <div class="header-top">
             <div class="logo">
                 <i class="fas fa-graduation-cap logo-icon"></i>
-                <h1>Rehan School</h1>
+                <h1>Rehan.Education</h1>
             </div>
             <button class="nav-toggle" id="navToggle">
                 <i class="fas fa-bars"></i>
             </button>
             <nav>
                 <ul id="navMenu">
-                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
-                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
-                    <li><a href="#" class="nav-link" data-page="academics">Academics</a></li>
-                    <li><a href="#" class="nav-link" data-page="admissions">Admissions</a></li>
-                    <li><a href="#" class="nav-link" data-page="campus">Campus Life</a></li>
-                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="#" class="nav-link" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="courses"><i class="fas fa-book"></i> Courses</a></li>
+                    <li><a href="#" class="nav-link" data-page="admissions"><i class="fas fa-user-graduate"></i> Admissions</a></li>
+                    <li><a href="#" class="nav-link" data-page="resources"><i class="fas fa-book-open"></i> Resources</a></li>
+                    <li><a href="#" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li><a href="#" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</a></li>
                 </ul>
             </nav>
         </div>
@@ -341,99 +603,164 @@
     <div id="home" class="page active-page">
         <!-- Hero Section -->
         <section class="hero">
-            <h2>Welcome to Rehan School</h2>
-            <p>Providing quality education and nurturing future leaders since 1995. Our dedicated faculty and state-of-the-art facilities create an environment where students thrive.</p>
-            <a href="#" class="btn" data-page="admissions">Apply Now</a>
+            <h2>Transform Your Future with Quality Education</h2>
+            <p>Rehan.Education offers world-class learning programs designed to help you succeed in your career and personal development. Join our community of learners today.</p>
+            <div class="btn-container">
+                <a href="#" class="btn" data-page="courses">Explore Courses</a>
+                <a href="#" class="btn btn-outline" data-page="admissions">Apply Now</a>
+            </div>
         </section>
 
         <!-- Features Section -->
         <section class="features">
             <div class="feature-card">
-                <i class="fas fa-book-open feature-icon"></i>
-                <h3>Academic Excellence</h3>
-                <p>Our curriculum is designed to challenge students and foster critical thinking skills.</p>
+                <i class="fas fa-laptop-code feature-icon"></i>
+                <h3>Online & Offline Learning</h3>
+                <p>Flexible learning options to suit your schedule and preferences.</p>
             </div>
             <div class="feature-card">
-                <i class="fas fa-users feature-icon"></i>
-                <h3>Dedicated Faculty</h3>
-                <p>Our teachers are passionate about education and committed to student success.</p>
+                <i class="fas fa-chalkboard-teacher feature-icon"></i>
+                <h3>Expert Instructors</h3>
+                <p>Learn from industry professionals with years of experience.</p>
             </div>
             <div class="feature-card">
-                <i class="fas fa-microscope feature-icon"></i>
-                <h3>Modern Facilities</h3>
-                <p>State-of-the-art laboratories, libraries, and sports facilities enhance learning.</p>
+                <i class="fas fa-certificate feature-icon"></i>
+                <h3>Certified Programs</h3>
+                <p>Earn recognized certificates to advance your career.</p>
             </div>
         </section>
 
-        <!-- News Section -->
-        <section class="news">
-            <h2 class="section-title">Latest News & Events</h2>
-            <div class="news-grid">
-                <div class="news-card">
-                    <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1584697964358-3e14ca57658b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');"></div>
-                    <div class="news-content">
-                        <div class="news-date">June 15, 2023</div>
-                        <h3>Annual Science Fair Winners</h3>
-                        <p>Congratulations to all participants and winners of our annual science fair showcasing innovative projects.</p>
+        <!-- Programs Section -->
+        <section class="programs">
+            <h2 class="section-title">Popular Programs</h2>
+            <div class="program-cards">
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="program-content">
+                        <h3>Full Stack Development</h3>
+                        <p>Master front-end and back-end technologies to become a proficient full stack developer.</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 12 Months</span>
+                            <span><i class="fas fa-signal"></i> Advanced</span>
+                        </div>
+                        <a href="#" class="btn" data-page="courses">Learn More</a>
                     </div>
                 </div>
-                <div class="news-card">
-                    <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');"></div>
-                    <div class="news-content">
-                        <div class="news-date">July 5, 2023</div>
-                        <h3>Summer Camp Registration Open</h3>
-                        <p>Registration for our summer enrichment program is now open for students in grades 1-8.</p>
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80');"></div>
+                    <div class="program-content">
+                        <h3>Data Science & Analytics</h3>
+                        <p>Learn to analyze and interpret complex data with cutting-edge tools and techniques.</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 10 Months</span>
+                            <span><i class="fas fa-signal"></i> Intermediate</span>
+                        </div>
+                        <a href="#" class="btn" data-page="courses">Learn More</a>
                     </div>
                 </div>
-                <div class="news-card">
-                    <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');"></div>
-                    <div class="news-content">
-                        <div class="news-date">August 12, 2023</div>
-                        <h3>New Sports Complex Inauguration</h3>
-                        <p>Join us for the grand opening of our new sports complex with modern facilities for various sports.</p>
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1115&q=80');"></div>
+                    <div class="program-content">
+                        <h3>Digital Marketing</h3>
+                        <p>Master SEO, social media, PPC, and other digital marketing strategies.</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 8 Months</span>
+                            <span><i class="fas fa-signal"></i> Beginner</span>
+                        </div>
+                        <a href="#" class="btn" data-page="courses">Learn More</a>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2 class="section-title" style="color: white;">What Our Students Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The courses at Rehan.Education transformed my career. I went from a beginner to landing a job as a web developer in just 6 months!"</p>
+                    <p class="testimonial-author">- Sarah Johnson, Web Developer</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The instructors are amazing and always available to help. The curriculum is well-structured and relevant to today's job market."</p>
+                    <p class="testimonial-author">- Michael Chen, Data Analyst</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I appreciated the flexibility of online learning combined with the support of a community. It made all the difference for me as a working professional."</p>
+                    <p class="testimonial-author">- Jessica Williams, Marketing Manager</p>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- About Us Page -->
-    <div id="about" class="page">
+    <!-- Courses Page -->
+    <div id="courses" class="page">
         <section class="page-content">
-            <h2>About Rehan School</h2>
-            <p>Founded in 1995, Rehan School has been at the forefront of providing quality education to students from diverse backgrounds. Our mission is to nurture young minds and prepare them for the challenges of tomorrow.</p>
+            <h2>Our Course Catalog</h2>
+            <p>Browse our extensive selection of courses designed to meet the needs of today's learners.</p>
             
-            <h3>Our Vision</h3>
-            <p>To be a leading educational institution that empowers students to achieve their full potential and become responsible global citizens.</p>
+            <div class="course-filters">
+                <select class="form-control">
+                    <option>All Categories</option>
+                    <option>Technology</option>
+                    <option>Business</option>
+                    <option>Design</option>
+                    <option>Science</option>
+                </select>
+                <select class="form-control">
+                    <option>All Levels</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+                <input type="text" placeholder="Search courses..." class="form-control">
+                <button class="btn">Apply Filters</button>
+            </div>
             
-            <h3>Our Mission</h3>
-            <p>To provide a stimulating learning environment with a challenging curriculum that promotes academic excellence, character development, and lifelong learning.</p>
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>Web Development Bootcamp</h3>
+                </div>
+                <div class="course-body">
+                    <p>Learn HTML, CSS, JavaScript, React, Node.js, and more in this comprehensive web development program.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 12 Months</span>
+                        <span><i class="fas fa-signal"></i> Beginner to Advanced</span>
+                        <span><i class="fas fa-user"></i> Instructor: Dr. Emily Roberts</span>
+                    </div>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+            </div>
             
-            <h3>School Leadership</h3>
-            <p>Our experienced leadership team brings together decades of educational expertise to guide the school's vision and ensure the highest standards of teaching and learning.</p>
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>Data Science Fundamentals</h3>
+                </div>
+                <div class="course-body">
+                    <p>Master Python, statistics, machine learning, and data visualization in this intensive data science course.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 10 Months</span>
+                        <span><i class="fas fa-signal"></i> Intermediate</span>
+                        <span><i class="fas fa-user"></i> Instructor: Prof. James Wilson</span>
+                    </div>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+            </div>
             
-            <h3>Accreditations</h3>
-            <p>Rehan School is fully accredited by the National Educational Board and has received numerous awards for academic excellence and innovation in teaching.</p>
-        </section>
-    </div>
-
-    <!-- Academics Page -->
-    <div id="academics" class="page">
-        <section class="page-content">
-            <h2>Academic Programs</h2>
-            <p>At Rehan School, we offer a comprehensive curriculum designed to challenge students and foster a love for learning. Our programs are tailored to meet the needs of students at different stages of their educational journey.</p>
-            
-            <h3>Elementary School</h3>
-            <p>Our elementary program focuses on building strong foundations in literacy, numeracy, and social skills through engaging, hands-on learning experiences.</p>
-            
-            <h3>Middle School</h3>
-            <p>The middle school curriculum challenges students with advanced coursework while providing support as they navigate the transition to more independent learning.</p>
-            
-            <h3>High School</h3>
-            <p>Our college-preparatory high school program offers a wide range of Advanced Placement courses and extracurricular opportunities to prepare students for higher education.</p>
-            
-            <h3>Special Programs</h3>
-            <p>We offer specialized programs in STEM, arts, and languages to cater to diverse interests and talents.</p>
+            <div class="course-card">
+                <div class="course-header">
+                    <h3>UX/UI Design Masterclass</h3>
+                </div>
+                <div class="course-body">
+                    <p>Learn user experience design principles, prototyping, and design tools to create engaging digital products.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> 8 Months</span>
+                        <span><i class="fas fa-signal"></i> Beginner to Intermediate</span>
+                        <span><i class="fas fa-user"></i> Instructor: Sarah Johnson</span>
+                    </div>
+                    <a href="#" class="btn">View Details</a>
+                </div>
+            </div>
         </section>
     </div>
 
@@ -441,44 +768,131 @@
     <div id="admissions" class="page">
         <section class="page-content">
             <h2>Admissions Process</h2>
-            <p>Thank you for your interest in Rehan School. We welcome applications from students who are eager to learn and contribute to our school community.</p>
+            <p>Begin your educational journey with Rehan.Education. Our admissions process is straightforward and designed to help you get started quickly.</p>
             
             <h3>Application Steps</h3>
             <ol>
-                <li>Submit an online inquiry form</li>
-                <li>Attend a virtual or in-person tour</li>
-                <li>Complete the application form</li>
-                <li>Submit required documents</li>
-                <li>Schedule a student assessment</li>
-                <li>Family interview</li>
-                <li>Receive admission decision</li>
+                <li>Explore our programs and choose the right one for you</li>
+                <li>Submit an online application form</li>
+                <li>Speak with an admissions advisor</li>
+                <li>Complete the enrollment process</li>
+                <li>Start your first class</li>
             </ol>
             
-            <h3>Tuition and Financial Aid</h3>
-            <p>We believe in making quality education accessible. Need-based financial aid is available for qualifying families.</p>
+            <h3>Upcoming Intakes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Program</th>
+                        <th>Start Date</th>
+                        <th>Application Deadline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Web Development Bootcamp</td>
+                        <td>September 5, 2023</td>
+                        <td>August 25, 2023</td>
+                    </tr>
+                    <tr>
+                        <td>Data Science Fundamentals</td>
+                        <td>October 10, 2023</td>
+                        <td>September 30, 2023</td>
+                    </tr>
+                    <tr>
+                        <td>UX/UI Design Masterclass</td>
+                        <td>August 15, 2023</td>
+                        <td>August 5, 2023</td>
+                    </tr>
+                </tbody>
+            </table>
             
-            <h3>Schedule a Visit</h3>
-            <p>Experience our campus firsthand by scheduling a tour. Contact our admissions office at admissions@rehanschool.net or call (123) 456-7890.</p>
+            <h3>Application Form</h3>
+            <form class="admission-form">
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Your Full Name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Your Email">
+                </div>
+                <div class="form-group">
+                    <label for="program">Program of Interest</label>
+                    <select id="program">
+                        <option>Select a program</option>
+                        <option>Web Development Bootcamp</option>
+                        <option>Data Science Fundamentals</option>
+                        <option>UX/UI Design Masterclass</option>
+                        <option>Digital Marketing Certification</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Why are you interested in this program?</label>
+                    <textarea id="message" placeholder="Tell us about your goals and interests"></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Application</button>
+            </form>
         </section>
     </div>
 
-    <!-- Campus Life Page -->
-    <div id="campus" class="page">
+    <!-- Resources Page -->
+    <div id="resources" class="page">
         <section class="page-content">
-            <h2>Campus Life</h2>
-            <p>At Rehan School, education extends beyond the classroom. We offer a vibrant campus life with numerous activities, clubs, and sports programs.</p>
+            <h2>Learning Resources</h2>
+            <p>Access a wealth of resources to support your learning journey at Rehan.Education.</p>
             
-            <h3>Student Activities</h3>
-            <p>From robotics club to debate team, students have opportunities to explore their interests and develop new skills.</p>
+            <div class="program-cards">
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1128&q=80');"></div>
+                    <div class="program-content">
+                        <h3>Digital Library</h3>
+                        <p>Access thousands of e-books, research papers, and journals to support your studies.</p>
+                        <a href="#" class="btn">Explore Library</a>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');"></div>
+                    <div class="program-content">
+                        <h3>Tutorial Videos</h3>
+                        <p>Watch detailed tutorial videos created by our instructors to reinforce your learning.</p>
+                        <a href="#" class="btn">Watch Videos</a>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-img" style="background-image: url('https://images.unsplash.com/photo-1561089489-f13d5e730d72?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80');"></div>
+                    <div class="program-content">
+                        <h3>Student Forum</h3>
+                        <p>Connect with fellow students, ask questions, and share knowledge in our community forum.</p>
+                        <a href="#" class="btn">Join Forum</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="page-content">
+            <h2>About Rehan.Education</h2>
+            <p>Rehan.Education is a leading provider of online and offline education, dedicated to making quality learning accessible to everyone.</p>
             
-            <h3>Athletics</h3>
-            <p>Our sports programs promote teamwork, discipline, and healthy competition. We offer soccer, basketball, swimming, track and field, and more.</p>
+            <h3>Our Mission</h3>
+            <p>To empower individuals through education by providing high-quality, affordable, and flexible learning opportunities that prepare them for success in their careers and personal lives.</p>
             
-            <h3>Arts Programs</h3>
-            <p>Students can participate in various arts programs including music, theater, visual arts, and dance.</p>
+            <h3>Our History</h3>
+            <p>Founded in 2010, Rehan.Education started as a small local education center. Over the years, we have grown into a comprehensive educational institution serving students from around the world.</p>
             
-            <h3>Community Service</h3>
-            <p>We believe in giving back to the community. Our students participate in various service projects throughout the year.</p>
+            <h3>Our Achievements</h3>
+            <ul>
+                <li>10,000+ students graduated</li>
+                <li>95% student satisfaction rate</li>
+                <li>87% employment rate within 6 months of graduation</li>
+                <li>Recognized as a top education provider by Education Excellence Awards</li>
+            </ul>
+            
+            <h3>Our Team</h3>
+            <p>Our team consists of experienced educators, industry professionals, and support staff who are dedicated to student success. We bring together expertise from various fields to create a rich learning environment.</p>
         </section>
     </div>
 
@@ -488,26 +902,29 @@
             <h2>Contact Us</h2>
             <p>We'd love to hear from you. Reach out to us with any questions or to schedule a visit.</p>
             
-            <div class="contact-info">
-                <h3>Rehan School</h3>
+            <div class="footer-contact">
                 <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Knowledge City</p>
                 <p><i class="fas fa-phone"></i> (123) 456-7890</p>
-                <p><i class="fas fa-envelope"></i> info@rehanschool.net</p>
+                <p><i class="fas fa-envelope"></i> info@rehan.education</p>
             </div>
             
             <h3>Send us a Message</h3>
             <form class="contact-form">
                 <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" placeholder="Your Name">
+                    <label for="contact-name">Name</label>
+                    <input type="text" id="contact-name" placeholder="Your Name">
                 </div>
                 <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="Your Email">
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" placeholder="Your Email">
                 </div>
                 <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" placeholder="Your Message" rows="5"></textarea>
+                    <label for="contact-subject">Subject</label>
+                    <input type="text" id="contact-subject" placeholder="Subject">
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" placeholder="Your Message" rows="5"></textarea>
                 </div>
                 <button type="submit" class="btn">Send Message</button>
             </form>
@@ -518,17 +935,24 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h3>Rehan School</h3>
-                <p>Providing quality education since 1995. Our mission is to nurture young minds and prepare them for future challenges.</p>
+                <h3>Rehan.Education</h3>
+                <p>Providing quality education since 2010. Our mission is to make learning accessible to everyone.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
             </div>
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <div class="footer-links">
                     <a href="#" data-page="home">Home</a>
-                    <a href="#" data-page="about">About Us</a>
-                    <a href="#" data-page="academics">Academics</a>
+                    <a href="#" data-page="courses">Courses</a>
                     <a href="#" data-page="admissions">Admissions</a>
-                    <a href="#" data-page="campus">Campus Life</a>
+                    <a href="#" data-page="resources">Resources</a>
+                    <a href="#" data-page="about">About</a>
                     <a href="#" data-page="contact">Contact</a>
                 </div>
             </div>
@@ -537,14 +961,39 @@
                 <div class="footer-contact">
                     <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Knowledge City</p>
                     <p><i class="fas fa-phone"></i> (123) 456-7890</p>
-                    <p><i class="fas fa-envelope"></i> info@rehanschool.net</p>
+                    <p><i class="fas fa-envelope"></i> info@rehan.education</p>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2023 Rehan School. All rights reserved.</p>
+            <p>&copy; 2023 Rehan.Education. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3 class="modal-title">Login to Your Account</h3>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="Your Email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your Password">
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    <a href="#" style="color: var(--primary);">Forgot your password?</a>
+                </p>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" style="color: var(--primary);" data-page="admissions">Register now</a>
+                </p>
+            </form>
+        </div>
+    </div>
 
     <script>
         // Navigation functionality
@@ -554,6 +1003,9 @@
             const navLinks = document.querySelectorAll('.nav-link');
             const footerLinks = document.querySelectorAll('.footer-links a');
             const pages = document.querySelectorAll('.page');
+            const loginBtn = document.getElementById('loginBtn');
+            const loginModal = document.getElementById('loginModal');
+            const closeModal = document.getElementById('closeModal');
             
             // Toggle mobile menu
             navToggle.addEventListener('click', function() {
@@ -592,15 +1044,36 @@
                 });
             });
             
+            // Login modal functionality
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', function() {
+                loginModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+            });
+            
             // Form submission
-            const contactForm = document.querySelector('.contact-form');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
                     e.preventDefault();
-                    alert('Thank you for your message. We will get back to you soon!');
-                    contactForm.reset();
+                    alert('Form submitted successfully!');
+                    form.reset();
+                    
+                    // If it's the login form, close the modal
+                    if (form.classList.contains('login-form')) {
+                        loginModal.style.display = 'none';
+                    }
                 });
-            }
+            });
         });
     </script>
 </body>
